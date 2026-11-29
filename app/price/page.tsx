@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import PriceClient from "./PriceClient";
-import { OG_BASE } from "@/lib/seo";
+import { jsonLd, OG_BASE, pageGraph } from "@/lib/seo";
+import { PriceFaq, priceFaqSchema } from "@/components/PriceFaq";
 
 const title = "Prijzen: PSA-rapport, Re-scan en site-audit | psa.fajaede.nl";
 const description =
-  "PSA-rapport met Trust Badge voor €9 per jaar, Site-audit van 50 pagina's voor €49 (eerste 10 gratis), Re-scan met 250 pagina's voor €149, of 500 pagina's met advies-call voor €249. Eindprijzen, geen btw.";
+  "PSA-rapport met Trust Badge €9/jaar, Site-audit 50 pagina's €49 (10 gratis), Re-scan 250 pagina's €149, 500 pagina's met advies-call €249. Geen btw.";
 
 export const metadata: Metadata = {
   title,
@@ -14,5 +15,11 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <PriceClient />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageGraph("/price", title, description, [priceFaqSchema])) }} />
+      <PriceClient />
+      <PriceFaq />
+    </>
+  );
 }

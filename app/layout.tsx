@@ -23,6 +23,13 @@ export const metadata: Metadata = {
   verification: { google: "nbzTpmaNWJhPGZQscvLbSgM1BS5BVTnXctJz7ZV6HGA" },   // Google Search Console (URL-prefix property)
   openGraph: OG_BASE,
   twitter: { card: "summary_large_image" },
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+  },
 };
 
 const siteGraph = {

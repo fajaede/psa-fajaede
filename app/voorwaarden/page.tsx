@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { jsonLd, pageGraph } from "@/lib/seo";
 import { COMPANY, CompanyBlock, LegalPage, Section, legalStyles as s } from "@/components/LegalPage";
 
 export const metadata = {
@@ -9,6 +10,8 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageGraph("/voorwaarden", metadata.title, metadata.description)) }} />
     <LegalPage title="Algemene voorwaarden" updated="26 november 2026">
       <Section title="1. Wie zijn wij en wanneer gelden deze voorwaarden?">
         <p style={s.p}>psa.fajaede.nl is een dienst van:</p>
@@ -149,5 +152,6 @@ export default function TermsPage() {
         </p>
       </Section>
     </LegalPage>
+    </>
   );
 }

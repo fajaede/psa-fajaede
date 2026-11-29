@@ -1,4 +1,5 @@
 import { LegalPage, Section, COMPANY, legalStyles as s } from "@/components/LegalPage";
+import { jsonLd, pageGraph } from "@/lib/seo";
 import { CRAWLER_NAME, CRAWLER_USER_AGENT, SCANNER_NAME, SCANNER_USER_AGENT } from "@/lib/scanner";
 
 export const metadata = {
@@ -14,6 +15,8 @@ const code: React.CSSProperties = {
 
 export default function BotPage() {
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageGraph("/bot", metadata.title, metadata.description)) }} />
     <LegalPage title="Onze bots: FajaedeScan en FajaedeBot" updated="18 november 2026">
       <Section title="Eén merk, twee namen">
         <p style={s.p}>
@@ -106,5 +109,6 @@ export default function BotPage() {
         </p>
       </Section>
     </LegalPage>
+    </>
   );
 }
