@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { jsonLd, pageGraph } from "@/lib/seo";
 import { COMPANY, CompanyBlock, LegalPage, Section, legalStyles as s } from "@/components/LegalPage";
 
 export const metadata = {
@@ -9,6 +10,8 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageGraph("/privacy", metadata.title, metadata.description)) }} />
     <LegalPage title="Privacybeleid voor psa.fajaede.nl" updated="26 november 2026">
       <Section title="1. Wie zijn wij?">
         <p style={s.p}>
@@ -172,5 +175,6 @@ export default function PrivacyPage() {
         </p>
       </Section>
     </LegalPage>
+    </>
   );
 }

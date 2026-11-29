@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
-import { jsonLd, OG_BASE, ORGANIZATION, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { jsonLd, OG_BASE, ORGANIZATION, pageGraph, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 
 const app = {
   "@type": "WebApplication",
+  "@id": `${SITE_URL}/#app`,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   description: SITE_DESCRIPTION,
@@ -28,7 +29,7 @@ const app = {
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(app) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageGraph("/", "FajaedeAI Core | Privacy-, beveiligings- en SEO-scan voor je website", SITE_DESCRIPTION, [app])) }} />
       <HomeClient />
     </>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { jsonLd, pageGraph } from "@/lib/seo";
 import { LegalPage, Section, legalStyles as s } from "@/components/LegalPage";
 
 export const metadata = {
@@ -9,6 +10,8 @@ export const metadata = {
 
 export default function CookiesPage() {
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageGraph("/cookies", metadata.title, metadata.description)) }} />
     <LegalPage title="Cookiebeleid voor psa.fajaede.nl" updated="16 november 2026">
       <Section title="Kort gezegd">
         <p style={s.p}>
@@ -92,5 +95,6 @@ export default function CookiesPage() {
         </p>
       </Section>
     </LegalPage>
+    </>
   );
 }

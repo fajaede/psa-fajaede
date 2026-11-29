@@ -18,6 +18,15 @@ const noFraming = [
 
 const nextConfig = {
   poweredByHeader: false,
+  // Short links (LinkedIn, mails): permanent server redirects to the pricing page with the package selected,
+  // so search engines never see an empty copy of the homepage at these addresses.
+  async redirects() {
+    return [
+      { source: "/site-audit", destination: "/price?tier=SITE_AUDIT", permanent: true },
+      { source: "/re-scan", destination: "/price?tier=RE_SCAN", permanent: true },
+      { source: "/re-scan-adviezen", destination: "/price?tier=RE_SCAN_ADV", permanent: true },
+    ];
+  },
   typescript: {
     ignoreBuildErrors: false,
   },
