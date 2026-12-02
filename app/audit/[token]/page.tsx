@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import {
   AUDIT_PAGES, ensureOrderAudit, FREE_VISIBLE_PAGES, getSiteAudit, isFreeAudit, lockAuditResult, rerunsLeft, type AuditIssue,
 } from "@/lib/site-audit-api";
+import { impactNote } from "@/lib/site-audit-rules";
 import { getGrossPriceCents } from "@/lib/vat";
 import { RerunButton } from "./RerunButton";
 import { COMPANY } from "@/components/LegalPage";
@@ -123,6 +124,13 @@ export default async function AuditPage({ params }: { params: Promise<{ token: s
 
             <section style={styles.card}>
               <h2 style={styles.h2}>Verbeterpunten</h2>
+              {result.impact_model && result.issues.some((issue) => impactNote(issue)) && (
+                <p style={{ ...styles.muted, marginTop: 0 }}>
+                  Punten met <span style={styles.sectorBadge}>Belangrijk in jouw sector</span> komen bij sterke sites
+                  {result.impact_model.sector ? ` in ${result.impact_model.sector}` : ""} duidelijk minder vaak voor en staan
+                  daarom bovenaan hun groep.
+                </p>
+              )}
               {result.issues.length === 0 ? (
                 <p style={styles.muted}>Geen problemen gevonden. Netjes!</p>
               ) : (
@@ -131,8 +139,10 @@ export default async function AuditPage({ params }: { params: Promise<{ token: s
                     <summary style={styles.summary}>
                       <span style={{ ...styles.badge, background: SEVERITY[issue.severity].color }}>{SEVERITY[issue.severity].label}</span>
                       <strong>{issue.title}</strong> <span style={styles.muted}>({issue.count})</span>
+                      {impactNote(issue) && <span style={styles.sectorBadge}>Belangrijk in jouw sector</span>}
                     </summary>
                     <p style={{ ...styles.muted, margin: "8px 0" }}>{issue.explanation}</p>
+                    {impactNote(issue) && <p style={styles.impactNote}>📊 {impactNote(issue)}</p>}
                     <ul style={styles.urls}>
                       {issue.urls.slice(0, SHOWN).map((url) => <li key={url} style={styles.url}>{url}</li>)}
                     </ul>
@@ -222,6 +232,8 @@ const styles: Record<string, React.CSSProperties> = {
   issue: { borderTop: "1px solid #222", padding: "10px 0" },
   summary: { cursor: "pointer", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", color: "#eee" },
   badge: { color: "#050505", fontSize: 12, fontWeight: 700, padding: "2px 8px", borderRadius: 999 },
+  sectorBadge: { marginLeft: 8, fontSize: 11, fontWeight: 700, padding: "2px 8px", borderRadius: 999, border: "1px solid #45a5f4", color: "#9fd0ff", whiteSpace: "nowrap" },
+  impactNote: { margin: "0 0 8px", fontSize: 13, color: "#9fd0ff", lineHeight: 1.5 },
   urls: { margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 },
   url: { fontSize: 13, color: "#ccc", overflowWrap: "anywhere" },
   table: { width: "100%", minWidth: 560, borderCollapse: "collapse", fontSize: 14 },

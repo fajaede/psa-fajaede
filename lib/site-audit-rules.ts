@@ -2,6 +2,22 @@
 // so they can be tested with plain Node.
 import type { AuditIssue, AuditPage, AuditResult } from "./site-audit-api";
 
+const pct = (value: number) =>
+  `${value.toLocaleString("nl-NL", { maximumFractionDigits: value < 10 ? 1 : 0 })}%`;
+
+/**
+ * Why an issue is marked "important in your sector": how often strong sites (top quarter of authority in
+ * the sector) have it compared with the others. Null when the impact model found no clear link.
+ * Worded as correlation on purpose: the model cannot prove that fixing it raises a site.
+ */
+export function impactNote(issue: Pick<AuditIssue, "impact" | "evidence">): string | null {
+  const ev = issue.evidence;
+  if (!issue.impact || !ev || ev.strong_pct == null || ev.other_pct == null || ev.strong_pct >= ev.other_pct) return null;
+  const where = ev.sector ? `sterke sites in de sector ${ev.sector}` : "sterke .nl/.be-sites";
+  return `Bij ${where} komt dit minder vaak voor (${pct(ev.strong_pct)} tegenover ${pct(ev.other_pct)}). `
+    + `Gebaseerd op ${ev.sites.toLocaleString("nl-NL")} openbare .nl/.be-sites; dit is samenhang, geen garantie.`;
+}
+
 /** A free Site-audit shows everything about its first pages; the rest only as numbers until paid. */
 export const FREE_VISIBLE_PAGES = 10;
 

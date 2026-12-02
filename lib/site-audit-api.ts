@@ -15,6 +15,9 @@ export type AuditIssue = {
   explanation: string;
   count: number;
   urls: string[];
+  /** 0-100: how much this issue goes together with weaker sites in the sector (only when the link is clear). */
+  impact?: number;
+  evidence?: { strong_pct: number | null; other_pct: number | null; sector: string | null; sites: number };
 };
 
 export type AuditPage = {
@@ -38,6 +41,8 @@ export type AuditResult = {
   };
   issues: AuditIssue[];
   pages: AuditPage[];
+  /** Present when the issues are ordered by the impact model (learned from the public benchmark crawl). */
+  impact_model?: { trained_at: string | null; sector: string | null; sites: number };
 };
 
 export type SiteAudit = {
