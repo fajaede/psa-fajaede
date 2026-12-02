@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageGraph("/privacy", metadata.title, metadata.description)) }} />
-    <LegalPage title="Privacybeleid voor psa.fajaede.nl" updated="26 november 2026">
+    <LegalPage title="Privacybeleid voor psa.fajaede.nl" updated="2 december 2026">
       <Section title="1. Wie zijn wij?">
         <p style={s.p}>
           psa.fajaede.nl (&quot;PSA&quot;, &quot;wij&quot;) is een dienst van {COMPANY.name}. PSA scant websites op privacy,
@@ -44,6 +44,17 @@ export default function PrivacyPage() {
             <strong>Gratis site-audit.</strong> Uw e-mailadres en de website die u laat controleren, zodat wij u de
             link naar het rapport kunnen mailen en u het rapport later kunt ontgrendelen. Wij leggen ook vast dat en
             wanneer u akkoord ging met de voorwaarden. Grondslag: uitvoering van de overeenkomst.
+          </li>
+          <li>
+            <strong>Benchmark van openbare websites.</strong> Een .nl- of .be-website die u laat controleren (met een
+            site-audit), nemen wij op in onze benchmark van openbare websites. Onze crawler{" "}
+            <Link href="/bot" style={s.link}>FajaedeBot</Link> haalt daarvoor enkele openbare pagina&apos;s op en volgt
+            altijd <code>robots.txt</code>. Wij gebruiken die gegevens over de website (zoals titels, aantal woorden en
+            scores) om websites in dezelfde sector te vergelijken en om statistisch te bepalen welke verbeterpunten bij
+            sterke websites minder vaak voorkomen. In die vergelijking kan de website met haar scores zichtbaar zijn voor
+            andere gebruikers. Uw e-mailadres en het rapport van uw audit worden hiervoor niet gebruikt. Wilt u dat uw
+            website niet wordt opgenomen, blokkeer FajaedeBot dan in <code>robots.txt</code> of vraag ons de website te
+            verwijderen. Grondslag: gerechtvaardigd belang (een eerlijke vergelijking en betere adviezen).
           </li>
           <li>
             <strong>Aankopen.</strong> Bij een PSA-licentie, site-audit of SEO/GEO re-scan verwerken wij uw e-mailadres, het
@@ -85,6 +96,10 @@ export default function PrivacyPage() {
           <li>
             Gratis site-audits (e-mailadres, website en link naar het rapport): zolang u het rapport wilt kunnen
             bekijken of ontgrendelen. Vraagt u ons de audit te verwijderen, dan verwijderen wij deze gegevens.
+          </li>
+          <li>
+            Benchmark van openbare websites: bij elke nieuwe crawl worden de opgehaalde pagina&apos;s vervangen. Op verzoek,
+            of als de website FajaedeBot blokkeert, verwijderen wij de website uit de benchmark.
           </li>
           <li>
             Gegevens van aankopen en facturen: zolang de Belgische boekhoudwetgeving dat vereist (in de regel
