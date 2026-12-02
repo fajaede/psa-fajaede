@@ -19,18 +19,31 @@ export function FreeAuditForm({ url: presetUrl, email: presetEmail, title, compa
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  const validUrl = /^(https?:\/\/)?[^\s/.]+\.[^\s]{2,}/i.test(url.trim());
+  // A preset (the page's own website or e-mail field) can arrive or change after this form mounted:
+  // always use the current one, never a stale copy in state.
+  const siteUrl = (presetUrl?.trim() || url).trim();
+  const mail = (presetEmail?.trim() || email).trim();
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
+  const validUrl = /^(https?:\/\/)?[^\s/.]+\.[^\s]{2,}/i.test(siteUrl);
 
   async function start(event: React.FormEvent) {
     event.preventDefault();
+    // Say what is missing instead of a button that silently does nothing.
+    const missing = !validUrl ? "Vul een geldige website in (bijvoorbeeld https://jouwsite.nl)."
+      : !validEmail ? "Vul een geldig e-mailadres in."
+      : !acceptTerms ? "Vink aan dat je akkoord gaat met de voorwaarden en de privacyverklaring."
+      : null;
+    if (missing) {
+      setError(missing);
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
       const response = await fetch("/api/audit/free", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url.trim(), email: email.trim(), acceptTerms }),
+        body: JSON.stringify({ url: siteUrl, email: mail, acceptTerms }),
       });
       const data = (await response.json().catch(() => ({}))) as { token?: string; error?: string };
       if (!response.ok || !data.token) {
@@ -46,7 +59,7 @@ export function FreeAuditForm({ url: presetUrl, email: presetEmail, title, compa
   }
 
   return (
-    <form onSubmit={start} style={{ ...styles.box, ...(compact ? { padding: 16 } : {}) }}>
+    <form onSubmit={start} noValidate style={{ ...styles.box, ...(compact ? { padding: 16 } : {}) }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         <strong style={styles.title}>{title ?? "Hoe staan je andere pagina's ervoor?"}</strong>
         <span style={styles.muted}>
@@ -54,10 +67,10 @@ export function FreeAuditForm({ url: presetUrl, email: presetEmail, title, compa
           dunne inhoud en indexatie. Je ziet direct alle gevonden problemen en de details van de eerste 10 pagina&apos;s.
         </span>
       </div>
-      {!presetUrl && (
+      {!presetUrl?.trim() && (
         <input type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://jouwsite.nl" style={styles.input} aria-label="Website" />
       )}
-      {!presetEmail && (
+      {!presetEmail?.trim() && (
         <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="naam@bedrijf.nl" style={styles.input} aria-label="E-mailadres" />
       )}
       <label style={styles.check}>
@@ -67,7 +80,7 @@ export function FreeAuditForm({ url: presetUrl, email: presetEmail, title, compa
           de <a href="/privacy" target="_blank" rel="noopener" style={styles.link}>privacyverklaring</a>; de link naar het rapport komt per e-mail.
         </span>
       </label>
-      <button type="submit" disabled={busy || !acceptTerms || !validEmail || !validUrl} style={styles.button}>
+      <button type="submit" disabled={busy} style={{ ...styles.button, ...(busy ? { opacity: 0.6, cursor: "wait" } : {}) }}>
         {busy ? "Audit wordt gestart…" : "Gratis site-audit starten"}
       </button>
       {error && <p role="alert" style={styles.error}>{error}</p>}
