@@ -3,6 +3,8 @@ import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { isAdminAuthorization } from "@/lib/admin-auth";
+import { getAdminStats } from "@/lib/admin-stats";
+import { AdminOverview } from "@/components/AdminOverview";
 
 export const dynamic = "force-dynamic";
 
@@ -44,9 +46,10 @@ export default async function AdminDashboard() {
   }
 
   // Haal alle scans op uit de database, nieuwste bovenaan
-  const scans = await prisma.psaScan.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+  const [scans, stats] = await Promise.all([
+    prisma.psaScan.findMany({ orderBy: { createdAt: "desc" } }),
+    getAdminStats(),
+  ]);
 
   return (
     <main style={{ minHeight: "100vh", background: "#050505", color: "#f5f5f5", padding: "40px 5%", fontFamily: "system-ui, -apple-system, sans-serif" }}>
@@ -60,6 +63,9 @@ export default async function AdminDashboard() {
         </Link>
       </header>
 
+      <AdminOverview stats={stats} />
+
+      <h2 style={{ fontSize: 20, margin: "0 0 16px" }}>PSA-scans</h2>
       <div style={{ background: "#111", borderRadius: 16, border: "1px solid #333", overflowX: "auto" }}>
         <table style={{ width: "100%", minWidth: 800, borderCollapse: "collapse", textAlign: "left" }}>
           <thead style={{ background: "#1a1a1a", borderBottom: "2px solid #333" }}>
