@@ -20,6 +20,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
       { icon: "🛡️", title: "PSA-scan", text: "Privacy, beveiliging en leeftijdsveiligheid", scan: "psa", accent: "#ffdd00" },
       { icon: "📈", title: "SEO-scan", text: "Techniek, titels, content en indexatie", scan: "seo" },
       { icon: "🌍", title: "GEO-scan", text: "Lokale vindbaarheid en AI-zichtbaarheid", scan: "geo" },
+      { icon: "🛍️", title: "Shopify-winkels", text: "SEO-scan en site-audit voor je Shopify-winkel", href: "/shopify-seo" },
       { icon: "🏅", title: "Trust Badge", text: "Na je PSA-scan: een verifieerbare badge voor je site", scan: "psa" },
     ],
   },
