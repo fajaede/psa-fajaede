@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { buildReportPath, buildVerifyPath, generateReportId, normalizeReportId } from "@/lib/report-id";
 import { checkScanRateLimit, fetchPublicResource, validatePublicScanUrl } from "@/lib/scan-guard";
@@ -7,6 +7,7 @@ import { isTrustedInternalRequest } from "@/lib/internal-request";
 import { recordScanSnapshot } from "@/lib/scan-history";
 import { COOKIE_BANNERS, cmsVersionLeak, psaTrustScore } from "@/lib/psa-score";
 import { checkUrlReputation } from "@/lib/url-reputation";
+import { queueScannedSite } from "@/lib/benchmark-api";
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
@@ -177,6 +178,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       age: { score: ageScore, note: ageNote },
       reportId: urlHash,
     });
+
+    after(() => queueScannedSite(url));          // a new .nl/.be site joins the benchmark, after the response
 
     return NextResponse.json({
       url,
