@@ -95,6 +95,26 @@ async function benchmarkGet(
   }
 }
 
+/** After a free scan: ask the benchmark to queue a new .nl/.be site once (the server decides; errors are ignored). */
+export async function queueScannedSite(url: string): Promise<void> {
+  const key = process.env.BENCHMARK_API_KEY?.trim();
+  if (!key) return;
+  let domain: string;
+  try {
+    domain = new URL(url).hostname;
+  } catch {
+    return;
+  }
+  if (!/\.(nl|be)$/i.test(domain)) return;            // only these TLDs are benchmarked; saves a request
+  const endpoint = new URL("/api/benchmark/discover", process.env.BENCHMARK_API_URL?.trim() || DEFAULT_API);
+  endpoint.searchParams.set("domain", domain);
+  try {
+    await fetch(endpoint, { method: "POST", headers: { "X-Benchmark-Key": key }, signal: AbortSignal.timeout(4_000), cache: "no-store" });
+  } catch (error) {
+    console.warn("Benchmark discover unavailable:", error instanceof Error ? error.message : error);
+  }
+}
+
 export async function compareWithBenchmark(url: string, scores: Scores): Promise<BenchmarkComparison | null> {
   const data = await benchmarkGet("/api/benchmark/compare", url, {}, scores);
   if (!data) return null;

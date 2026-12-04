@@ -1,6 +1,7 @@
 // SEO/GEO benchmark for the scan result page, from the Fajaede benchmark crawl
 // (see lib/benchmark-api.ts). No data or no configuration -> status "unavailable".
-import { compareWithBenchmark } from "@/lib/benchmark-api";
+import { after } from "next/server";
+import { compareWithBenchmark, queueScannedSite } from "@/lib/benchmark-api";
 
 export type ScanBenchmark = {
   comparableSites: number;
@@ -13,6 +14,7 @@ export type ScanBenchmark = {
 const UNAVAILABLE: ScanBenchmark = { comparableSites: 0, percentile: null, topPercent: null, cohortLabel: null, status: "unavailable" };
 
 async function benchmarkFor(url: string, metric: "seo" | "geo", score: number): Promise<ScanBenchmark> {
+  after(() => queueScannedSite(url));          // a new .nl/.be site joins the benchmark, after the response
   const comparison = await compareWithBenchmark(url, { [metric]: score });
   const m = comparison?.metrics[metric];
   if (!m) return UNAVAILABLE;
