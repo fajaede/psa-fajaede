@@ -23,7 +23,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Werkt het als mijn .nl-domein doorstuurt naar een ander domein?",
-    a: "Ja. Stuurt je domein door, bijvoorbeeld via Shopify Markets naar een landenpad als /nl/, dan volgt de audit de doorverwijzing en controleert de winkel op het eindadres.",
+    a: "Ja. De site-audit volgt de doorverwijzing, bijvoorbeeld via Shopify Markets naar een ander domein of een landenpad als /nl/, en controleert de winkel op het eindadres. De snelle gratis scan blijft om veiligheidsredenen op het domein dat je invult: scan daar meteen het eindadres, zoals jouwwinkel.com/nl/.",
   },
   {
     q: "Waarom is mijn GEO-score laag?",
@@ -73,7 +73,7 @@ export default function ShopifySeoPage() {
         <Section title="Goed om te weten bij Shopify">
           <ul style={s.ul}>
             <li>Shopify maakt zelf een robots.txt en een sitemap; die vinden we automatisch.</li>
-            <li>Stuurt je domein door naar een ander domein of een landenpad, dan controleren we de winkel op het eindadres.</li>
+            <li>Stuurt je domein door naar een ander domein, dan volgt de site-audit die doorverwijzing. Bij de gratis scan vul je meteen het eindadres in.</li>
             <li>
               Een lage GEO-score is bij een webwinkel zonder fysieke winkel normaal: die score gaat over lokale
               vindbaarheid, zoals adres en kaart.
