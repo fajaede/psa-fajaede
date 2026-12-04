@@ -105,7 +105,7 @@ export async function fetchPublicResource(
     if (allowedDomain) {
       const hostname = new URL(currentUrl).hostname.toLowerCase().replace(/^www\./, "").replace(/\.$/, "");
       if (hostname !== allowedDomain && !hostname.endsWith(`.${allowedDomain}`)) {
-        throw new Error("De redirect valt buiten het aangevraagde domein.");
+        throw new Error(`Deze website stuurt door naar ${hostname}. Scan dat adres, of start een site-audit: die volgt de doorverwijzing zelf.`);
       }
     }
 
