@@ -17,6 +17,7 @@ export const PUBLIC_PAGES: {
 }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly", lastModified: "2026-11-26" },
   { path: "/price", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-29" },
+  { path: "/shopify-seo", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-04" },
   { path: "/bot", priority: 0.5, changeFrequency: "monthly", lastModified: "2026-11-22" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-12-02" },
   { path: "/cookies", priority: 0.3, changeFrequency: "yearly", lastModified: "2026-11-22" },
