@@ -31,7 +31,7 @@ const tiers = [
   {
     name: "Re‑scan + adviezen",
     price: Number(process.env.NEXT_PUBLIC_PREMIUM_PRICE_RESCAN_ADV) || 249,
-    description: "Voor webshops en grote sites: site‑audit van maximaal 500 pagina's met alle verbeterpunten per pagina, 3 keer gratis opnieuw controleren binnen 30 dagen, een nieuwe SEO/GEO‑scan, plus een persoonlijke advies‑call over wat je eerst aanpakt.",
+    description: "Voor webshops en grote sites: site‑audit van maximaal 500 pagina's met alle verbeterpunten per pagina, 3 keer gratis opnieuw controleren binnen 30 dagen, een nieuwe SEO/GEO‑scan, plus persoonlijk advies per e‑mail over wat je eerst aanpakt.",
     tierKey: "RE_SCAN_ADV",
     button: "Kies Re-scan + adviezen – €249",
   },

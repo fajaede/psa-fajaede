@@ -14,7 +14,7 @@ export const PRICE_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Wat is het verschil tussen Site-audit, Re-scan en Re-scan + adviezen?",
-    a: "De Site-audit (€49) controleert 50 pagina's. De Re-scan (€149) controleert tot 250 pagina's, met 3 keer opnieuw controleren binnen 30 dagen en een nieuwe SEO/GEO-scan. Re-scan + adviezen (€249) gaat tot 500 pagina's en voegt een persoonlijke advies-call toe.",
+    a: "De Site-audit (€49) controleert 50 pagina's. De Re-scan (€149) controleert tot 250 pagina's, met 3 keer opnieuw controleren binnen 30 dagen en een nieuwe SEO/GEO-scan. Re-scan + adviezen (€249) gaat tot 500 pagina's en voegt persoonlijk advies per e-mail toe over wat je eerst aanpakt.",
   },
   {
     q: "Wat is het PSA-rapport met Trust Badge?",

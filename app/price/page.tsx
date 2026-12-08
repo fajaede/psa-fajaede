@@ -5,7 +5,7 @@ import { PriceFaq, priceFaqSchema } from "@/components/PriceFaq";
 
 const title = "Prijzen: PSA-rapport, Re-scan en site-audit | psa.fajaede.nl";
 const description =
-  "PSA-rapport met Trust Badge €9/jaar, Site-audit 50 pagina's €49 (10 gratis), Re-scan 250 pagina's €149, 500 pagina's met advies-call €249. Geen btw.";
+  "PSA-rapport met Trust Badge €9/jaar, Site-audit 50 pagina's €49 (10 gratis), Re-scan 250 pagina's €149, 500 pagina's met persoonlijk advies per e-mail €249. Geen btw.";
 
 export const metadata: Metadata = {
   title,
