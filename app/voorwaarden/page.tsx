@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageGraph("/voorwaarden", metadata.title, metadata.description)) }} />
-    <LegalPage title="Algemene voorwaarden" updated="26 november 2026">
+    <LegalPage title="Algemene voorwaarden" updated="8 december 2026">
       <Section title="1. Wie zijn wij en wanneer gelden deze voorwaarden?">
         <p style={s.p}>psa.fajaede.nl is een dienst van:</p>
         <CompanyBlock />
@@ -49,7 +49,7 @@ export default function TermsPage() {
             <strong>Re-scan en Re-scan + adviezen:</strong> een site-audit van de opgegeven website (maximaal 250
             respectievelijk 500 pagina&apos;s) met een online rapport van de verbeterpunten per pagina, plus een nieuwe
             SEO- of GEO-scan. De audit volgt robots.txt; pagina&apos;s die de website voor onze scanner afschermt, worden
-            niet bekeken. Bij Re-scan + adviezen plannen wij daarnaast per e-mail een adviesgesprek met u in.
+            niet bekeken. Bij Re-scan + adviezen ontvangt u daarnaast persoonlijk advies per e-mail over wat u als eerste aanpakt.
           </li>
         </ul>
         <p style={s.p}>
@@ -104,7 +104,7 @@ export default function TermsPage() {
           redenen te herroepen. Bij het afrekenen vragen wij u uitdrukkelijk om de dienst direct te leveren en te erkennen
           dat u daardoor uw herroepingsrecht verliest. Is de dienst daarna volledig geleverd, zoals bij de direct
           geactiveerde PSA-licentie of de direct ontgrendelde site-audit, dan kunt u de aankoop niet meer herroepen (artikel VI.53, 1° en 13° van het
-          Wetboek van economisch recht). Herroept u een re-scan of adviesgesprek voordat deze volledig is uitgevoerd, dan
+          Wetboek van economisch recht). Herroept u een re-scan of het advies voordat deze volledig zijn uitgevoerd, dan
           betalen wij het deel dat nog niet is geleverd binnen 14 dagen terug (artikel VI.51).
         </p>
         <p style={s.p}>

@@ -89,7 +89,7 @@ export default function ShopifySeoPage() {
           <p style={s.p}>
             De scan is gratis. De gratis site-audit controleert tot 50 pagina&apos;s en laat de eerste 10 volledig
             zien. Het volledige rapport kost €49; een Re-scan tot 250 pagina&apos;s €149, en tot 500 pagina&apos;s met
-            een persoonlijke advies-call €249. Eindprijzen, geen btw. Zie <Link href="/price" style={s.link}>alle prijzen</Link>.
+            persoonlijk advies per e-mail €249. Eindprijzen, geen btw. Zie <Link href="/price" style={s.link}>alle prijzen</Link>.
           </p>
         </Section>
 
